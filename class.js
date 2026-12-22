@@ -2,29 +2,31 @@
 const showClass=(()=>{
 const $=i=>document.getElementById(i),pick=a=>a[Math.floor(Math.random()*a.length)],box=$('v-class');
 const btns=(id,o,cur)=>`<div class="seg" id="${id}" role="group">${Object.entries(o).map(([k,v])=>`<button type="button" data-k="${k}" aria-pressed="${k===cur}">${v}</button>`).join('')}</div>`;
-const table=(h,rows)=>`<table><thead><tr>${h.map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-const fold=(t,h,o)=>`<details class="fold"${o?' open':''}><summary>${t}</summary>${h}</details>`;
 const hex=(bits,mv=[])=>`<svg class="hex" viewBox="0 0 120 132" role="img" aria-label="卦象">${[...bits].map((b,i)=>{const y=112-i*20;return(b==='1'?`<path d="M10 ${y}h100"/>`:`<path d="M10 ${y}h42M68 ${y}h42"/>`)+(mv.includes(i)?`<circle cx="60" cy="${y}" r="5"/>`:'')}).join('')}</svg>`;
 const SI={權杖:'<path d="M42 92L62 28M58 40q14-4 14-16-14 0-14 16M52 58q-14-2-16-14 14 0 16 14"/>',聖杯:'<path d="M30 34h40q0 32-20 32T30 34ZM50 66v20M36 88h28"/>',寶劍:'<path d="M50 24v56M50 24l-6 10M50 24l6 10M36 72h28M50 80v12"/>',錢幣:'<circle cx="50" cy="58" r="26"/><path d="M50 38l12 36-31-22h38L38 74z"/>'};
 const MI=['<circle cx="70" cy="34" r="9"/><path d="M20 88h34l6-14M30 88l12-40 14 26"/>','<path d="M32 40q9-14 18 0t18 0-18 0-18 0M50 54v36M30 90h40"/>','<path d="M32 30v60M68 30v60M42 62a10 10 0 1 0 14-12 12 12 0 0 1-14 12"/>','<path d="M50 88V56M50 60q-20 0-20-24 20 0 20 24 0-24 20-24 0 24-20 24"/>','<path d="M28 44l10 14 12-22 12 22 10-14v32H28zM28 86h44"/>','<path d="M50 26v64M38 40h24M34 54h32M30 68h40"/>','<path d="M50 88Q14 62 32 42q12-8 18 8 6-16 18-8 18 20-18 46Z"/>','<path d="M28 42h44v26H28z"/><circle cx="36" cy="80" r="9"/><circle cx="64" cy="80" r="9"/>','<circle cx="50" cy="58" r="16"/><path d="M50 26v10M50 80v10M18 58h10M72 58h10M28 36l7 7M65 73l7 7M72 36l-7 7M35 73l-7 7"/>','<path d="M38 44h24v32H38zM50 26v18M34 82h32M50 54v12"/>','<circle cx="50" cy="58" r="28"/><circle cx="50" cy="58" r="8"/><path d="M50 30v56M22 58h56M30 38l40 40M70 38L30 78"/>','<path d="M50 28v58M26 40h48M26 40l-8 24h16zM74 40l-8 24h16zM36 88h28"/>','<path d="M28 28h44M50 28v30M50 58l-14-10M50 58l14-10"/><circle cx="50" cy="74" r="10"/>','<path d="M34 90L62 30M62 30q-34-6-38 26 14-18 34-16"/>','<path d="M28 34h16l-4 18h-8zM56 66h16l-4 18h-8zM42 48q16 2 16 18"/>','<path d="M34 34l6 16h20l6-16M36 50q-4 26 14 34 18-8 14-34M44 62h2M56 62h2"/>','<path d="M36 90V46h28v44M32 46h36M58 24L46 40h10L46 58"/>','<path d="M50 26l8 24 24 2-19 14 7 24-20-14-20 14 7-24-19-14 24-2z"/>','<path d="M58 28a28 28 0 1 0 14 44 24 24 0 0 1-14-44"/>','<circle cx="50" cy="58" r="14"/><path d="M50 24v14M50 78v14M16 58h14M70 58h14M26 34l10 10M64 72l10 10M74 34L64 44M36 72L26 82"/>','<path d="M24 50l36-14v28zM60 36l14-8v44l-14-8M38 60v24"/>','<ellipse cx="50" cy="58" rx="24" ry="32"/><path d="M50 44v28M40 54h20"/>'];
 const card=(c,rev)=>`<svg viewBox="0 0 100 150" role="img" aria-label="${c.n}${rev?'逆位':'正位'}"><g ${rev?'transform="rotate(180 50 75)"':''}><rect x="2" y="2" width="96" height="146" rx="6" fill="#fffaf0" stroke="#1d0f08" stroke-width="3"/><rect x="9" y="9" width="82" height="102" fill="${c.s==='大牌'?'#f5c52f':'#ffe9ac'}"/><g fill="none" stroke="#9c0d15" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">${c.s==='大牌'?MI[c.k]:SI[c.s]}</g><text x="50" y="135" text-anchor="middle" font-size="17" fill="#1d0f08">${c.n}</text></g></svg>`;
 
-// 對照表
+// 圖鑑：分組 → [小圖, 名稱, 點開的內容]
+const gl=x=>`<span class="glyph">${x}\uFE0E</span>`,ic=k=>scene.icon(k),Zs='♒♓♈♉♊♋♌♍♎♏♐♑',Ps='☉☽☿♀♂♃♄♅♆♇';
 const REF={
-tarot:()=>fold('大阿爾克那 22 張',table(['牌','正位','逆位'],MAJOR),1)+Object.entries(SUIT).map(([s,v])=>fold(`${s}（${v[0]}）`,table(['牌','正位','逆位'],TAROT.filter(c=>c.s===s).map(c=>[c.n,c.u,c.r])))).join(''),
-iching:()=>`<label class="f" style="max-width:340px">找卦名<input id="yq" type="search" placeholder="例如：謙" autocomplete="off"></label><div id="yl"></div>`,
+tarot:()=>Object.fromEntries(['大牌',...Object.keys(SUIT)].map(s=>[s,TAROT.filter(c=>c.s===s).map(c=>[card(c),c.n,`<p><b>正位</b>　${c.u}</p><p><b>逆位</b>　${c.r}</p>`,1])])),
+iching:()=>({'64 卦':YI.map((y,i)=>[hex(y[1]),y[0],`<p>${y[2]}</p><p class="cls">${y[3]}</p><details><summary>六條爻辭</summary><ol class="yao">${y.slice(4).map(t=>`<li>${t}</li>`).join('')}</ol></details>`])}),
 'b-yi':()=>REF.iching(),
-jiao:()=>table(['結果','樣子','意思'],[['聖筊','一平一凸','同意'],['笑筊','兩個平面朝上','沒說清楚，再問一次'],['陰筊','兩個凸面朝上','不同意']]),
-rune:()=>`<table class="ru">${table(['符文','名稱','本意','占卜常見義'],RUNE).slice(7)}`,
-astro:()=>fold('十二星座',table(['星座','起始日','元素','關鍵字'],[...SIGN.slice(2),...SIGN.slice(0,2)].map(x=>[x[0],`${x[1]}/${x[2]}`,x[3],x[4]])),1)+fold('十顆星',table(['星','代表'],PLANET))+fold('十二宮',table(['宮位','生活領域'],HOUSE.map((h,i)=>[`第 ${i+1} 宮`,h]))),
-palm:()=>`<svg class="hand" viewBox="0 0 560 440" role="img" aria-label="手掌主線位置圖"><path d="M190 420Q176 360 160 300L104 236q-14-22 4-32 16-6 30 12l34 40V92q0-20 18-20t18 20l4 92 6-130q2-20 20-20t18 20l2 130 16-116q4-18 20-16t16 20l-8 124 24-72q8-16 22-10t10 24q-10 60-26 116q-2 54-16 90l-6 76z" fill="#ffe3b8" stroke="#1d0f08" stroke-width="4" stroke-linejoin="round"/><g fill="none" stroke="#9c0d15" stroke-width="5" stroke-linecap="round"><path d="M334 244Q270 262 226 214"/><path d="M176 262Q250 262 316 306"/><path d="M178 268Q246 300 220 408"/><path d="M262 400L258 236" stroke-dasharray="9 9"/></g><g fill="none" stroke="var(--ink)" stroke-width="2"><path d="M334 244L410 214M316 306L410 300M224 380L90 380M262 392L410 386"/></g><g font-size="24" fill="var(--ink)"><text x="418" y="222">感情線</text><text x="418" y="308">智慧線</text><text x="82" y="388" text-anchor="end">生命線</text><text x="418" y="394">命運線</text></g></svg>`,
-num:()=>table(['數字','常見說法'],Object.entries(LIFE)),
-wand:()=>table(['器具','元素','塔羅花色','代表'],[['杖','火','權杖','意志'],['杯','水','聖杯','情感'],['短劍','風','寶劍','思考'],['五芒星盤','土','錢幣','身體、物質']]),
-candle:()=>table(['顏色','常見用意'],[['白','淨化、萬用'],['紅','勇氣、熱情'],['粉紅','友情、溫柔'],['綠','成長、金錢'],['藍','平靜、療癒'],['黃','學習、溝通'],['黑','放下、阻擋']]),
-scry:()=>table(['圖案','常見說法'],[['鳥','消息'],['船','旅行、改變'],['心','感情'],['樹','成長'],['山','目標或阻礙'],['圓圈','完成'],['鑰匙','新機會'],['蛇','要小心，也象徵蛻變']]),
-square:()=>table(['行星','大小','每行總和'],[['土星','3×3',15],['木星','4×4',34],['火星','5×5',65],['太陽','6×6',111],['金星','7×7',175],['水星','8×8',260],['月亮','9×9',369]])};
-const guaRow=(y,i)=>`<details class="fold" name="yi"><summary><span class="gz">${String.fromCodePoint(0x4DC0+i)}</span>${i+1}　${y[0]}<small>${y[2]}</small></summary><p><b>卦辭</b>　${y[3]}</p><ol class="yao">${y.slice(4).map(t=>`<li>${t}</li>`).join('')}</ol></details>`;
-const yl=()=>{const q=$('yq').value.trim();$('yl').innerHTML=YI.map((y,i)=>!q||(y[0]+y[2]+(i+1)).includes(q)?guaRow(y,i):'').join('')||'<p>找不到這個卦。</p>'};
+jiao:()=>({筊杯:[[ic('js'),'聖筊','<p>一平一凸：同意</p>'],[ic('jx'),'笑筊','<p>兩個平面：沒說清楚，再問一次</p>'],[ic('jy'),'陰筊','<p>兩個凸面：不同意</p>']]}),
+rune:()=>({符文:RUNE.map(r=>[`<span class="stone">${r[0]}</span>`,r[2],`<p>${r[3]}</p><p class="small">${r[1]}</p>`])}),
+astro:()=>({星座:[2,3,4,5,6,7,8,9,10,11,0,1].map(i=>{const x=SIGN[i];return[gl([...Zs][i]),x[0],`<p>${x[3]}象，${x[4]}</p><p class="small">${x[1]} 月 ${x[2]} 日起</p>`]}),行星:PLANET.map((x,i)=>[gl([...Ps][i]),x[0],`<p>${x[1]}</p>`]),宮位:HOUSE.map((h,i)=>[`<span class="glyph">${i+1}</span>`,h.split('、')[0],`<p>第 ${i+1} 宮：${h}</p>`])}),
+palm:()=>({掌紋:[['palm1','感情線','怎麼表達感情'],['palm2','智慧線','怎麼想事情'],['palm3','生命線','活力，不是壽命'],['palm4','命運線','人生方向，不是人人都有'],['palm5','掌丘','手指下鼓起的地方']].map(x=>[ic(x[0]),x[1],`<p>${x[2]}</p>`])}),
+num:()=>({數字:Object.entries(LIFE).map(([k,v])=>[`<span class="glyph">${k}</span>`,v.split('、')[0].split('（')[0],`<p>${v}</p>`])}),
+wand:()=>({器具:[['wand','魔杖','火，意志，對應權杖'],['cup','聖杯','水，情感，對應聖杯'],['sword','短劍','風，思考，對應寶劍'],['disc','五芒星盤','土，身體與物質，對應錢幣']].map(x=>[ic(x[0]),x[1],`<p>${x[2]}</p>`])}),
+candle:()=>({顏色:[['#fffaf0','白','淨化、萬用'],['#b3161c','紅','勇氣、熱情'],['#f2a0a8','粉紅','友情、溫柔'],['#5d8a3a','綠','成長、金錢'],['#3f7f95','藍','平靜、療癒'],['#f5c52f','黃','學習、溝通'],['#1d0f08','黑','放下、阻擋']].map(x=>[`<span class="dot" style="background:${x[0]}"></span>`,x[1],`<p>${x[2]}</p>`])}),
+scry:()=>({圖案:[['bird','鳥','消息'],['ship','船','旅行、改變'],['heart','心','感情'],['tree','樹','成長'],['mount','山','目標或阻礙'],['ring','圓圈','完成'],['key','鑰匙','新機會'],['snake','蛇','要小心，也象徵蛻變']].map(x=>[ic(x[0]),x[1],`<p>${x[2]}</p>`])})};
+let rg='',ri=0;
+function ref(t){const d=REF[t.id](),ks=Object.keys(d);if(!d[rg]){rg=ks[0];ri=0}const x=d[rg][ri];
+ $('ref').innerHTML=(ks.length>1?btns('rg',Object.fromEntries(ks.map(k=>[k,k])),rg):'')+`<div class="now1" id="now" aria-live="polite"></div><div class="album${x[3]?' tall':''}">${d[rg].map((x,i)=>`<button type="button" data-i="${i}">${x[0]}<span>${x[1]}</span></button>`).join('')}</div>`;
+ const sel=i=>{ri=i;const x=d[rg][i];$('now').innerHTML=`<div>${x[0]}</div><div><h2>${x[1]}</h2>${x[2]}</div>`;$('ref').querySelectorAll('.album button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i))};sel(ri);
+ if($('rg'))$('rg').onclick=e=>{const b=e.target.closest('button');if(b){rg=b.dataset.k;ri=0;ref(t)}};
+ $('ref').querySelector('.album').onclick=e=>{const b=e.target.closest('button');if(b){sel(+b.dataset.i);if($('now').getBoundingClientRect().top<0)$('now').scrollIntoView({block:'start'})}}}
 
 // 試一次
 let toss=[];
@@ -60,9 +62,16 @@ square(){let k='土星';const go=()=>{const a=SQ[k],n=a.length,sum=n*(n*n+1)/2;$
  $('sq').onclick=e=>{const b=e.target.closest('button');if(b){k=b.dataset.k;go()}};
  $('try').querySelector('.sqr').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;$('try').querySelectorAll('.sqr button').forEach(x=>x.classList.toggle('on',+x.dataset.i===i));$('res').textContent=a[i].join('＋')+'＝'+a[i].reduce((x,y)=>x+y,0)}};go()}};
 
-function land(){box.innerHTML=`<h1>魔法教室</h1>${Object.entries(GROUPS).map(([g,n])=>`<h2>${n}</h2><div class="rooms">${TEACH.filter(t=>t.g===g).map(t=>`<a href="#learn-${t.id}"><i>${t.c}</i><span><b>${t.n}</b><span>${t.d}</span></span></a>`).join('')}</div>`).join('')}`}
-function show(t,tab){const tabs={how:'步驟'};if(REF[t.id])tabs.ref='對照表';if(TOOL[t.tool])tabs.try='試一次';
- box.innerHTML=`<a class="small backl" href="#class">‹ 回到教室</a><h1>${t.n}</h1>${Object.keys(tabs).length>1?btns('ct',tabs,tab):''}<div class="pane">${tab==='how'?`<p><b>準備</b>　${t.kit}</p><ol class="steps">${t.st.map(s=>`<li><h3>${s[0]}</h3><p>${s[1]}</p></li>`).join('')}</ol><h2>先知道這些</h2><ul>${t.tip.map(x=>`<li>${x}</li>`).join('')}</ul><p class="small">延伸閱讀：${t.src.map(s=>`<a href="${s[1]}">${s[0]}</a>`).join('、')}</p>`:tab==='ref'?REF[t.id]():'<div id="try"></div>'}</div>`;
+function land(){box.innerHTML=`<h1>想學哪一個？</h1>${Object.entries(GROUPS).map(([g,n])=>`<h2>${n}</h2><div class="rooms">${TEACH.filter(t=>t.g===g).map(t=>`<a href="#learn-${t.id}">${scene.icon(COVER[t.id])}<b>${t.n.replace('怎麼讀','')}</b></a>`).join('')}</div>`).join('')}`}
+let st=0;
+function slide(t){const n=t.st.length,end=st===n,[pic,line]=end?["ask mag",'']:PIC[t.id].split(';')[st].split('|');
+ $('pane').innerHTML=`<div class="slide">${scene(pic,end?'':t.st[st][0])}<div><div class="bar" aria-label="第 ${st+1} 頁，共 ${n+1} 頁">${Array.from({length:n+1},(_,i)=>`<i class="${i<=st?'on':''}"></i>`).join('')}</div>${end?
+ `<h2>最後提醒</h2><ul class="tips">${t.tip.map(x=>`<li>${x}</li>`).join('')}</ul><details><summary>延伸閱讀</summary><p>${t.src.map(s=>`<a href="${s[1]}">${s[0]}</a>`).join('<br>')}</p></details>`:
+ `<h2>${t.st[st][0]}</h2><p class="line">${line}</p><details><summary>多說一點</summary><p>${t.st[st][1]}</p>${st?'':`<p>準備：${t.kit}</p>`}</details>`}
+ <div class="acts">${st?'<button type="button" class="ghost" id="sb">上一步</button>':''}${end?(TOOL[t.tool]?'<button type="button" class="btn" id="sn">試一次</button>':'<a class="btn" href="#class">學下一個</a>'):'<button type="button" class="btn" id="sn">下一步</button>'}</div></div></div>`;
+ if($('sb'))$('sb').onclick=()=>{st--;slide(t)};if($('sn'))$('sn').onclick=()=>{if(end)show(t,'try');else{st++;slide(t);$('sn')?.focus({preventScroll:true})}}}
+function show(t,tab){const tabs={how:'學'};if(TOOL[t.tool])tabs.try='試一次';if(REF[t.id])tabs.ref='圖鑑';
+ box.innerHTML=`<div class="top"><a href="#class" aria-label="回到教室">‹ 教室</a><h1>${t.n}</h1>${Object.keys(tabs).length>1?btns('ct',tabs,tab):''}</div><div class="pane" id="pane">${tab==='ref'?'<div id="ref"></div>':tab==='try'?'<div id="try"></div>':''}</div>`;
  if($('ct'))$('ct').onclick=e=>{const b=e.target.closest('button');if(b)show(t,b.dataset.k)};
- if($('yq')){$('yq').oninput=yl;yl()}if(tab==='try')TOOL[t.tool]()}
-return id=>{const t=TEACH.find(x=>x.id===id);t?show(t,'how'):land()}})();
+ if(tab==='how')slide(t);else if(tab==='ref')ref(t);else TOOL[t.tool]()}
+return id=>{const t=TEACH.find(x=>x.id===id);st=0;rg='';ri=0;t?show(t,'how'):land()}})();
