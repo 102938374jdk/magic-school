@@ -2,10 +2,10 @@
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>黑白魔法學院</title>
-<meta name="claude:search" content="繁體中文的魔法史學習網站：八堂短課對應八個月相，學完一課月亮就更圓。另有分成九個館、近一百五十則的世界魔法典藏，可依白、灰、黑魔法篩選，以及護符三角、願望符印、行星時、今晚月相四個小工具。符紙黃配硃砂紅的畫面，內容附史料來源。">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&family=Noto+Serif+TC:wght@900&display=swap">
+<meta name="claude:search" content="繁體中文的魔法史學習網站：八堂短課對應八個月相，學完一課月亮就更圓。另有分成九個館、近一百五十則的世界魔法典藏，可依白、灰、黑魔法篩選，十八篇塔羅、易經、符文、用具與魔法書的步驟教學和線上抽牌擲卦，以及護符三角、願望符印、行星時、今晚月相四個小工具。符紙黃配硃砂紅的畫面，內容附史料來源。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Runic&family=Noto+Sans+TC:wght@400;700&family=Noto+Serif+TC:wght@900&display=swap">
 <link rel="stylesheet" href="style.css"></head><body>
-<header><a class="brand" href="#home">黑白魔法學院</a><nav aria-label="主選單"><a href="#home">課程</a><a href="#library">典藏</a><a href="#workshop">工坊</a></nav></header>
+<header><a class="brand" href="#home">黑白魔法學院</a><nav aria-label="主選單"><a href="#home">課程</a><a href="#library">典藏</a><a href="#class">教室</a><a href="#workshop">工坊</a></nav></header>
 <main>
 <section id="v-home" class="view hero">
  <div class="say"><h1>從新月學到滿月</h1><p>八堂短課，看懂世界各地的白魔法與黑魔法。學完一課，月亮就圓一點。</p><a class="btn" id="go" href="#lesson-1">開始第一課</a><p id="prog" class="small"></p></div>
@@ -17,6 +17,7 @@
  <div class="tools"><label class="f">搜尋<input id="q" type="search" placeholder="例如：貓、考試、日本" autocomplete="off"></label><button class="btn" id="dice" type="button">隨機抽一則</button></div>
  <div id="halls"></div><div id="sub"><div id="tone" class="seg" role="group" aria-label="依黑白篩選"></div><div id="list"></div></div>
 </section>
+<section id="v-class" class="view" hidden></section>
 <section id="v-workshop" class="view" hidden>
  <h1>魔法工坊</h1><div class="seg" id="tabs" role="group" aria-label="選擇工具"></div>
  <div class="bench" id="t-tri"><div><h2>護符三角</h2><label class="f">寫一個字詞<input id="tri" maxlength="14" value="ABRACADABRA" autocomplete="off"></label><details><summary>這是什麼？</summary><p>羅馬時代的醫書教人把 ABRACADABRA 每行少寫一個字母，掛在發燒病人的脖子上，讓病跟著字一起縮小。這是歷史做法，發燒請看醫生。</p></details></div><div class="out" id="triOut"></div></div>
@@ -27,4 +28,4 @@
 <section id="v-sources" class="view" hidden><h1>資料來源</h1><p>典藏裡標「待查證」的條目，是依通行說法整理，還沒對到可靠出處。維基百科與一般媒體適合入門，要寫報告請再查原書。</p><ul id="src"></ul></section>
 </main>
 <footer><p>本站介紹歷史、民俗與信仰，不保證任何法術有效。身體不舒服請就醫；遇到「付錢才能解咒」，台灣可撥 165 反詐騙專線。</p><a href="#sources">資料來源</a><button id="reset" type="button">清除學習進度</button></footer>
-<script src="data.js"></script><script src="data2.js"></script><script src="app.js"></script></body></html>
+<script src="data.js"></script><script src="data2.js"></script><script src="yi.js"></script><script src="teach.js"></script><script src="class.js"></script><script src="app.js"></script></body></html>

@@ -1,5 +1,5 @@
 {
-const $=i=>document.getElementById(i),NS=['home','lesson','library','workshop','sources'];
+const $=i=>document.getElementById(i),NS=['home','lesson','library','class','workshop','sources'];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const mem={get(k,d){try{return JSON.parse(localStorage.getItem('magic-'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('magic-'+k,JSON.stringify(v))}catch{}}};
 let done=mem.get('done',[]);
@@ -63,7 +63,7 @@ function list(){const q=$('q').value.trim().toLowerCase(),land=!hall&&!q;
  const base=ITEMS.filter(x=>q?x.slice(0,8).join(' ').toLowerCase().includes(q):x[9]===hall),n=k=>k==='a'?base.length:base.filter(x=>x[4]===k).length;
  if(!n(tone))tone='a';$('tone').hidden=base.length>0&&['w','g','b'].filter(n).length<2;
  $('tone').innerHTML=Object.entries(TONE).filter(([k])=>n(k)).map(([k,v])=>`<button type="button" data-k="${k}" aria-pressed="${k===tone}">${v} ${n(k)}</button>`).join('')||'<p>找不到，換個關鍵字試試。</p>';
- $('list').innerHTML=base.filter(x=>tone==='a'||x[4]===tone).map(x=>`<details name="it" id="d-${x[0]}"><summary><svg viewBox="-17 -17 34 34" role="img" aria-label="${TONE[x[4]]}">${orb(15,FR[x[4]])}<circle r="15" fill="none" stroke="var(--ink)" stroke-width="2"/></svg><b>${x[1]}</b></summary><p>${x[6]}</p><p class="now"><b>今天怎麼看</b>${x[7]}</p><p class="small">${x[3]}，${x[5]}<br>原名：${x[2]}<br>出處：${x[8]?`<a href="${SRC[x[8]][1]}">${SRC[x[8]][0]}</a>`:'待查證'}</p></details>`).join('');}
+ $('list').innerHTML=base.filter(x=>tone==='a'||x[4]===tone).map(x=>`<details name="it" id="d-${x[0]}"><summary><svg viewBox="-17 -17 34 34" role="img" aria-label="${TONE[x[4]]}">${orb(15,FR[x[4]])}<circle r="15" fill="none" stroke="var(--ink)" stroke-width="2"/></svg><b>${x[1]}</b></summary><p>${x[6]}</p><p class="now"><b>今天怎麼看</b>${x[7]}</p>${TO[x[0]]?`<p><a href="#learn-${TO[x[0]]}"><b style="display:inline;font-size:16px">看詳細教學</b></a></p>`:''}<p class="small">${x[3]}，${x[5]}<br>原名：${x[2]}<br>出處：${x[8]?`<a href="${SRC[x[8]][1]}">${SRC[x[8]][0]}</a>`:'待查證'}</p></details>`).join('');}
 $('tone').onclick=e=>{const b=e.target.closest('button');if(b){tone=b.dataset.k;list()}};$('q').oninput=()=>{tone='a';list()};
 $('back').onclick=()=>{$('q').value='';if(location.hash==='#library'){hall='';list()}};
 $('dice').onclick=()=>{location.hash='item-'+ITEMS[Math.floor(Math.random()*ITEMS.length)][0]};
@@ -102,7 +102,7 @@ $('src').innerHTML=Object.values(SRC).map(([t,u])=>`<li><a href="${u}">${t}</a><
 $('reset').onclick=e=>{const b=e.target;if(b.dataset.a){done=[];mem.set('done',done);delete b.dataset.a;b.textContent='已清除';home()}else{b.dataset.a=1;b.textContent='再按一次就清除'}};
 
 function route(){let h=location.hash.slice(1)||'home',v=h;const L=h.match(/^lesson-([1-8])$/),I=h.match(/^item-(.+)$/),H=h.match(/^hall-(.+)$/),it=I&&ITEMS.find(x=>x[0]===I[1]);
- if(L){v='lesson';lesson(L[1]-1,0)}else if(it||(H&&HALLS[H[1]])||h==='library'){v='library';tone='a';$('q').value='';hall=it?it[9]:H?H[1]:'';list()}else if(!NS.includes(h)||h==='lesson')v='home';
+ if(L){v='lesson';lesson(L[1]-1,0)}else if(it||(H&&HALLS[H[1]])||h==='library'){v='library';tone='a';$('q').value='';hall=it?it[9]:H?H[1]:'';list()}else if(h==='class'||/^learn-/.test(h)){v='class';showClass(h.slice(6))}else if(!NS.includes(h)||h==='lesson')v='home';
  if(v==='home')home();if(v==='workshop'){hours();luna()}
  for(const n of NS)$('v-'+n).hidden=n!==v;
  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+(v==='lesson'?'home':v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
