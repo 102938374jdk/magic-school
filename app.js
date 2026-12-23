@@ -101,5 +101,6 @@ function route(){let h=location.hash.slice(1)||'home',v=h;const L=h.match(/^less
  for(const n of NS)$('v-'+n).hidden=n!==v;
  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+(v==='lesson'?'home':v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  scrollTo(0,0);const d=I&&$('d-'+I[1]);if(d){d.open=true;d.scrollIntoView({block:'center'})}}
+{const b=document.querySelector('footer [data-cover]');b.setAttribute('aria-pressed',Cover.on);b.textContent='遮蔽裸體：'+(Cover.on?'開':'關')}
 tab(mem.get('tab','tri'));tri();sig();addEventListener('hashchange',route);route();
 }

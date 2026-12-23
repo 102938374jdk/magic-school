@@ -1,10 +1,16 @@
 // 教室畫面。由 app.js 的 route() 呼叫 showClass(id)
+// 遮蔽裸體：六張牌有加了衣服的版本（cards/NNc.webp），預設遮蔽；按鈕帶 data-cover，全站共用
+const Cover={ids:[6,15,17,19,20,21],on:(()=>{try{return localStorage.getItem('magic-cover')!=='false'}catch{return true}})(),
+ src(k){return`cards/${String(k).padStart(2,'0')}${this.on&&this.ids.includes(k)?'c':''}.webp`},
+ btn(){return`<button type="button" class="cv" data-cover aria-pressed="${this.on}">遮蔽裸體：${this.on?'開':'關'}</button>`},
+ flip(){this.on=!this.on;try{localStorage.setItem('magic-cover',this.on)}catch{}document.querySelectorAll('img[data-k]').forEach(i=>i.src=this.src(+i.dataset.k));document.querySelectorAll('[data-cover]').forEach(b=>{b.setAttribute('aria-pressed',this.on);b.textContent='遮蔽裸體：'+(this.on?'開':'關')})}};
+document.addEventListener('click',e=>{if(e.target.closest('[data-cover]'))Cover.flip()});
 const showClass=(()=>{
 const $=i=>document.getElementById(i),pick=a=>a[Math.floor(Math.random()*a.length)],box=$('v-class');
 const btns=(id,o,cur)=>`<div class="seg" id="${id}" role="group">${Object.entries(o).map(([k,v])=>`<button type="button" data-k="${k}" aria-pressed="${k===cur}">${v}</button>`).join('')}</div>`;
 const hex=(bits,mv=[])=>`<svg class="hex" viewBox="0 0 120 132" role="img" aria-label="卦象">${[...bits].map((b,i)=>{const y=112-i*20;return(b==='1'?`<path d="M10 ${y}h100"/>`:`<path d="M10 ${y}h42M68 ${y}h42"/>`)+(mv.includes(i)?`<circle cx="60" cy="${y}" r="5"/>`:'')}).join('')}</svg>`;
 // 牌面：cards/00–77.webp，順序同 TAROT（1909 年 Rider–Waite–Smith 原版掃描，公有領域）。deal：從牌背翻開
-const card=(c,rev,deal)=>`<span class="tc${rev?' rev':''}${deal?' deal':''}">${deal?`<span class="tb">${scene.back()}</span>`:''}<img src="cards/${String(TAROT.indexOf(c)).padStart(2,'0')}.webp" alt="${c.n}牌面${rev?'，逆位':''}" width="384" height="672"${deal?'':' loading="lazy"'} decoding="async"></span>`;
+const card=(c,rev,deal)=>`<span class="tc${rev?' rev':''}${deal?' deal':''}">${deal?`<span class="tb">${scene.back()}</span>`:''}<img src="${Cover.src(TAROT.indexOf(c))}"${Cover.ids.includes(TAROT.indexOf(c))?` data-k="${TAROT.indexOf(c)}"`:''} alt="${c.n}牌面${rev?'，逆位':''}" width="384" height="672"${deal?'':' loading="lazy"'} decoding="async"></span>`;
 
 // 圖鑑：分組 → [小圖, 名稱, 點開的內容]
 const gl=x=>`<span class="glyph">${x}\uFE0E</span>`,ic=k=>scene.icon(k),Zs='♒♓♈♉♊♋♌♍♎♏♐♑',Ps='☉☽☿♀♂♃♄♅♆♇';
@@ -71,7 +77,7 @@ function slide(t){const n=t.st.length,end=st===n,[pic,line]=end?["ask mag",'']:P
  <div class="acts">${st?'<button type="button" class="ghost" id="sb">上一步</button>':''}${end?(TOOL[t.tool]?'<button type="button" class="btn" id="sn">試一次</button>':'<a class="btn" href="#class">學下一個</a>'):'<button type="button" class="btn" id="sn">下一步</button>'}</div></div></div>`;
  if($('sb'))$('sb').onclick=()=>{st--;slide(t)};if($('sn'))$('sn').onclick=()=>{if(end)show(t,'try');else{st++;slide(t);$('sn')?.focus({preventScroll:true})}}}
 function show(t,tab){const tabs={how:'學'};if(TOOL[t.tool])tabs.try='試一次';if(REF[t.id])tabs.ref='圖鑑';
- box.innerHTML=`<div class="top"><a href="#class" aria-label="回到教室">‹ 教室</a><h1>${t.n}</h1>${Object.keys(tabs).length>1?btns('ct',tabs,tab):''}</div><div class="pane" id="pane">${tab==='ref'?'<div id="ref"></div>':tab==='try'?'<div id="try"></div>':''}</div>`;
+ box.innerHTML=`<div class="top"><a href="#class" aria-label="回到教室">‹ 教室</a><h1>${t.n}</h1>${Object.keys(tabs).length>1?btns('ct',tabs,tab):''}</div>${t.id==='tarot'&&tab!=='how'?`<div class="cvr">${Cover.btn()}</div>`:''}<div class="pane" id="pane">${tab==='ref'?'<div id="ref"></div>':tab==='try'?'<div id="try"></div>':''}</div>`;
  if($('ct'))$('ct').onclick=e=>{const b=e.target.closest('button');if(b)show(t,b.dataset.k)};
  if(tab==='how')slide(t);else if(tab==='ref')ref(t);else TOOL[t.tool]()}
 return Object.assign(id=>{const t=TEACH.find(x=>x.id===id);st=0;rg='';ri=0;t?show(t,'how'):land()},{card,hex,gl,Zs})})();

@@ -6,4 +6,4 @@
 - `teach.js`：教室教學內容；`play.js`（練習區、日記、收藏）、`class.js`：教室畫面與互動工具
 - `yi.js`：周易卦爻辭（維基文庫，公有領域）
 - `pics.js`：教室插圖與每一步的短句
-- `cards/00–77.webp`：塔羅牌圖，順序同 `teach.js` 的 TAROT。1909 年 Rider–Waite–Smith 原版掃描（Wikimedia Commons，公有領域），已裁到畫框並縮成 384×672
+- `cards/00–77.webp`：塔羅牌圖，順序同 `teach.js` 的 TAROT。1909 年 Rider–Waite–Smith 原版掃描（Wikimedia Commons，公有領域），已裁到畫框並縮成 384×672；`NNc.webp` 是六張裸體牌加畫衣服的版本，由頁面的「遮蔽裸體」按鈕切換（預設開）
