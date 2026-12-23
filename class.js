@@ -30,10 +30,11 @@ function ref(t){const d=REF[t.id](),ks=Object.keys(d);if(!d[rg]){rg=ks[0];ri=0}c
 // 試一次
 let toss=[];
 const TOOL={
-tarot(){$('try').innerHTML=`<div class="acts"><button class="btn" id="t1" type="button">抽一張</button><button class="btn" id="t3" type="button">抽三張</button></div><label class="ck"><input type="checkbox" id="rv" checked>包含逆位</label><div id="res" class="cards" aria-live="polite"></div>`;
+tarot(){$('try').innerHTML=`<div class="acts"><button class="btn" id="t1" type="button">抽一張</button><button class="btn" id="t3" type="button">抽三張</button><button class="btn" id="t5" type="button">抽五張</button></div><label class="ck"><input type="checkbox" id="rv" checked>包含逆位</label><div id="res" class="cards" aria-live="polite"></div>`;
  const go=n=>{const d=[...TAROT],o=[];for(let i=0;i<n;i++)o.push([d.splice(Math.floor(Math.random()*d.length),1)[0],$('rv').checked&&Math.random()<.5]);
-  $('res').innerHTML=o.map(([c,r],i)=>`<div>${n>1?`<p class="small">${['情況','阻礙','建議'][i]}</p>`:''}${card(c,r,1).replace('class="tc','style="animation-delay:'+i*.18+'s" class="tc')}<b>${c.n}，${r?'逆位':'正位'}</b><p>${r?c.r:c.u}</p></div>`).join('')};
- $('t1').onclick=()=>go(1);$('t3').onclick=()=>go(3);go(1)},
+  $('res').innerHTML=o.map(([c,r],i)=>`<div>${n>1?`<p class="small">${(n>3?['現在','阻礙','過去','接下來','建議']:['情況','阻礙','建議'])[i]}</p>`:''}${card(c,r,1).replace('class="tc','style="animation-delay:'+i*.18+'s" class="tc')}<b>${c.n}，${r?'逆位':'正位'}</b><p>${r?c.r:c.u}</p></div>`).join('')+'<p class="keep"><button class="ghost" id="tk" type="button">記進日記</button></p>';
+  $('tk').onclick=e=>{const b=e.currentTarget;b.disabled=true;b.textContent=Diary.add(n>1?{t:`塔羅${n>3?'五':'三'}張`,n:o.map(([c,r])=>c.n+(r?'逆位':'')).join('、')}:{t:'塔羅抽牌',c:TAROT.indexOf(o[0][0]),r:o[0][1]})?'已記進日記':'這個瀏覽器不能存檔'}};
+ $('t1').onclick=()=>go(1);$('t3').onclick=()=>go(3);$('t5').onclick=()=>go(5);go(1)},
 iching(){toss=[];const draw=()=>{const n=toss.length,NM={6:'老陰，會變',7:'少陽',8:'少陰',9:'老陽，會變'};
  let h=`<p>先想好一個問題，擲六次。由下往上排。</p><div class="acts"><button class="btn" id="yt" type="button">${n<6?`擲第 ${n+1} 次`:'重新開始'}</button></div>`;
  if(n){const bits=toss.map(t=>t%2?'1':'0').join(''),mv=toss.map((t,i)=>t===6||t===9?i:-1).filter(i=>i>=0);
@@ -73,4 +74,4 @@ function show(t,tab){const tabs={how:'學'};if(TOOL[t.tool])tabs.try='試一次'
  box.innerHTML=`<div class="top"><a href="#class" aria-label="回到教室">‹ 教室</a><h1>${t.n}</h1>${Object.keys(tabs).length>1?btns('ct',tabs,tab):''}</div><div class="pane" id="pane">${tab==='ref'?'<div id="ref"></div>':tab==='try'?'<div id="try"></div>':''}</div>`;
  if($('ct'))$('ct').onclick=e=>{const b=e.target.closest('button');if(b)show(t,b.dataset.k)};
  if(tab==='how')slide(t);else if(tab==='ref')ref(t);else TOOL[t.tool]()}
-return id=>{const t=TEACH.find(x=>x.id===id);st=0;rg='';ri=0;t?show(t,'how'):land()}})();
+return Object.assign(id=>{const t=TEACH.find(x=>x.id===id);st=0;rg='';ri=0;t?show(t,'how'):land()},{card,hex,gl,Zs})})();

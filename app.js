@@ -1,5 +1,5 @@
 {
-const $=i=>document.getElementById(i),NS=['home','lesson','library','class','workshop','sources'];
+const $=i=>document.getElementById(i),NS=['home','lesson','library','class','play','workshop','sources'];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const mem={get(k,d){try{return JSON.parse(localStorage.getItem('magic-'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('magic-'+k,JSON.stringify(v))}catch{}}};
 let done=mem.get('done',[]);
@@ -51,13 +51,14 @@ const TONE={a:'全部',w:'白魔法',g:'灰色地帶',b:'黑魔法'},FR={w:1,g:.
 const IC={amulet:'eye',divine:'ball',heal:'bowl',curse:'tablet',book:'book',path:'seal',people:'hat',thing:'cat',daily:'knot'};
 function list(){const q=$('q').value.trim().toLowerCase(),land=!hall&&!q;
  $('halls').hidden=!land;$('sub').hidden=land;
- $('libT').textContent=land?'魔法典藏':q?'搜尋結果':HALLS[hall][0];$('back').hidden=land;$('dice').hidden=!land;$('dice').parentNode.hidden=!!hall&&!q;
+ $('libT').textContent=land?'魔法典藏':q?'搜尋結果':hall==='fav'?'我的收藏':HALLS[hall][0];$('back').hidden=land;$('dice').hidden=!land;$('dice').parentNode.hidden=!!hall&&!q;$('favA').hidden=!land;$('favA').textContent=`我的收藏 ${Fav.all().length}`;
  if(land){$('halls').innerHTML=Object.entries(HALLS).map(([k,v])=>`<a href="#hall-${k}">${scene.icon(IC[k])}<span><b>${v[0]}</b><span>${v[1]}</span></span><i>${ITEMS.filter(x=>x[9]===k).length}</i></a>`).join('');return}
- const base=ITEMS.filter(x=>q?x.slice(0,8).join(' ').toLowerCase().includes(q):x[9]===hall),n=k=>k==='a'?base.length:base.filter(x=>x[4]===k).length;
+ const base=ITEMS.filter(x=>q?x.slice(0,8).join(' ').toLowerCase().includes(q):hall==='fav'?Fav.has(x[0]):x[9]===hall),n=k=>k==='a'?base.length:base.filter(x=>x[4]===k).length;
  if(!n(tone))tone='a';$('tone').hidden=base.length>0&&['w','g','b'].filter(n).length<2;
- $('tone').innerHTML=Object.entries(TONE).filter(([k])=>n(k)).map(([k,v])=>`<button type="button" data-k="${k}" aria-pressed="${k===tone}">${v} ${n(k)}</button>`).join('')||'<p>找不到，換個關鍵字試試。</p>';
- $('list').innerHTML=base.filter(x=>tone==='a'||x[4]===tone).map(x=>`<details name="it" id="d-${x[0]}"><summary><svg viewBox="-17 -17 34 34" role="img" aria-label="${TONE[x[4]]}">${orb(15,FR[x[4]])}<circle r="15" fill="none" stroke="var(--ink)" stroke-width="2"/></svg><b>${x[1]}</b></summary><p>${x[6]}</p><p class="now"><b>今天怎麼看</b>${x[7]}</p>${TO[x[0]]?`<p><a href="#learn-${TO[x[0]]}"><b style="display:inline;font-size:16px">看詳細教學</b></a></p>`:''}<p class="small">${x[3]}，${x[5]}<br>原名：${x[2]}<br>出處：${x[8]?`<a href="${SRC[x[8]][1]}">${SRC[x[8]][0]}</a>`:'待查證'}</p></details>`).join('');}
+ $('tone').innerHTML=Object.entries(TONE).filter(([k])=>n(k)).map(([k,v])=>`<button type="button" data-k="${k}" aria-pressed="${k===tone}">${v} ${n(k)}</button>`).join('')||(q?'<p>找不到，換個關鍵字試試。</p>':'<p>還沒有收藏。點開任何一則，按「收藏」就會放進來。</p>');
+ $('list').innerHTML=base.filter(x=>tone==='a'||x[4]===tone).map(x=>`<details name="it" id="d-${x[0]}"><summary><svg viewBox="-17 -17 34 34" role="img" aria-label="${TONE[x[4]]}">${orb(15,FR[x[4]])}<circle r="15" fill="none" stroke="var(--ink)" stroke-width="2"/></svg><b>${x[1]}</b></summary><p>${x[6]}</p><p class="now"><b>今天怎麼看</b>${x[7]}</p>${TO[x[0]]?`<p><a href="#learn-${TO[x[0]]}"><b style="display:inline;font-size:16px">看詳細教學</b></a></p>`:''}<p class="small">${x[3]}，${x[5]}<br>原名：${x[2]}<br>出處：${x[8]?`<a href="${SRC[x[8]][1]}">${SRC[x[8]][0]}</a>`:'待查證'}</p><button type="button" class="ghost fv" data-id="${x[0]}" aria-pressed="${Fav.has(x[0])}">${Fav.has(x[0])?'★ 已收藏':'☆ 收藏'}</button></details>`).join('');}
 $('tone').onclick=e=>{const b=e.target.closest('button');if(b){tone=b.dataset.k;list()}};$('q').oninput=()=>{tone='a';list()};
+$('list').onclick=e=>{const b=e.target.closest('.fv');if(b){const on=Fav.flip(b.dataset.id);b.setAttribute('aria-pressed',on);b.textContent=on?'★ 已收藏':'☆ 收藏'}};
 $('back').onclick=()=>{$('q').value='';if(location.hash==='#library'){hall='';list()}};
 $('dice').onclick=()=>{location.hash='item-'+ITEMS[Math.floor(Math.random()*ITEMS.length)][0]};
 
@@ -95,7 +96,7 @@ $('src').innerHTML=Object.values(SRC).map(([t,u])=>`<li><a href="${u}">${t}</a><
 $('reset').onclick=e=>{const b=e.target;if(b.dataset.a){done=[];mem.set('done',done);delete b.dataset.a;b.textContent='已清除';home()}else{b.dataset.a=1;b.textContent='再按一次就清除'}};
 
 function route(){let h=location.hash.slice(1)||'home',v=h;const L=h.match(/^lesson-([1-8])$/),I=h.match(/^item-(.+)$/),H=h.match(/^hall-(.+)$/),it=I&&ITEMS.find(x=>x[0]===I[1]);
- if(L){v='lesson';lesson(L[1]-1,0)}else if(it||(H&&HALLS[H[1]])||h==='library'){v='library';tone='a';$('q').value='';hall=it?it[9]:H?H[1]:'';list()}else if(h==='class'||/^learn-/.test(h)){v='class';showClass(h.slice(6))}else if(!NS.includes(h)||h==='lesson')v='home';
+ if(L){v='lesson';lesson(L[1]-1,0)}else if(it||(H&&(HALLS[H[1]]||H[1]==='fav'))||h==='library'){v='library';tone='a';$('q').value='';hall=it?it[9]:H?H[1]:'';list()}else if(h==='class'||/^learn-/.test(h)){v='class';showClass(h.slice(6))}else if(/^play(-|$)/.test(h)){v='play';showPlay(h.slice(5))}else if(!NS.includes(h)||h==='lesson')v='home';
  if(v==='home')home();if(v==='workshop'){hours();luna()}
  for(const n of NS)$('v-'+n).hidden=n!==v;
  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+(v==='lesson'?'home':v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
