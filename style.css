@@ -38,12 +38,12 @@ footer{background:var(--hill);color:#ffe9ac;padding-block:26px;display:flex;flex
 .tools label{flex:0 1 340px}.tools .btn{margin:0}#back{display:inline-block;padding:8px 0}
 #halls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 #halls a{background:var(--panel);text-decoration:none;padding:22px;display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:16px;align-items:center}#halls a:hover{background:var(--ink);color:var(--on)}
-#halls svg{width:56px;color:var(--red)}#halls a:hover svg{color:inherit}#halls b{display:block;font:900 22px/1.3 "Noto Serif TC",serif}#halls span span{font-size:15px}#halls i{font:900 24px/1 "Noto Serif TC",serif}
+#halls svg{width:56px;padding:3px;border-radius:50%;background:radial-gradient(circle at 50% 38%,#fff5cf,#ffe592 60%,#f6cd58)}#halls b{display:block;font:900 22px/1.3 "Noto Serif TC",serif}#halls span span{font-size:15px}#halls i{font:900 24px/1 "Noto Serif TC",serif}
 #list{margin-top:20px}#list .now b{font:700 16px/1.6 "Noto Sans TC",sans-serif}#list details[open]{padding-bottom:10px}
 @media(max-width:900px){#halls{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){#halls{grid-template-columns:minmax(0,1fr);gap:8px}#halls a{padding:12px 16px}#halls svg{width:42px}}
 /* 教室 */
 #v-class>h2{margin-top:34px}.pic{display:block;width:100%}.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.rooms a{background:#ffe38a;color:#1d0f08;padding:14px 10px 16px;text-decoration:none;text-align:center}.rooms a:hover{background:#fffaf0}.rooms .pic{width:104px;margin:0 auto 8px}.rooms b{font:900 18px/1.35 "Noto Serif TC",serif}
+.rooms a{background:radial-gradient(circle at 50% 38%,#fff5cf,#ffe592 60%,#f6cd58);color:#1d0f08;padding:14px 10px 16px;text-decoration:none;text-align:center}.rooms a:hover{background:#fffaf0;box-shadow:0 4px 12px #0003}.rooms .pic{width:104px;margin:0 auto 8px}.rooms b{font:900 18px/1.35 "Noto Serif TC",serif}
 .top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}.top h1{font-size:28px;margin:0;flex:1 1 auto}.top>a{padding:10px 0}
 .pane{margin-top:24px}h3{font:900 21px/1.4 "Noto Serif TC",serif;margin:0 0 6px}
 .slide{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(18px,4vw,56px);align-items:center}.slide h2{font-size:clamp(28px,3.6vw,40px)}.line{font-size:clamp(20px,2.2vw,25px);line-height:1.5;margin-bottom:10px}
@@ -51,14 +51,25 @@ footer{background:var(--hill);color:#ffe9ac;padding-block:26px;display:flex;flex
 .slide details{margin-bottom:6px}summary{cursor:pointer}.slide summary,.now1 summary{padding:10px 0;font-size:16px;text-decoration:underline;text-underline-offset:4px;list-style:none}.tips{padding-left:1.1em;margin:0 0 8px}.tips li{margin-bottom:8px}
 .ghost{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.acts .btn{margin:0;min-width:120px;text-align:center}
 .now1{display:grid;grid-template-columns:150px minmax(0,1fr);gap:26px;align-items:center;background:var(--panel);padding:20px;margin:18px 0;min-height:190px}.now1 p{margin-bottom:6px;font-size:19px}.now1 .small{font-size:15px}.now1>div>svg{width:100%;max-height:200px}.now1 .glyph,.now1 .stone{font-size:80px}
-.album{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}.album button{background:none;color:var(--ink);padding:8px 4px;display:grid;justify-items:center;align-content:center;gap:6px;font-size:15px}.album button:hover{background:var(--panel)}.album [aria-pressed=true]{background:var(--ink);color:var(--on)}.album svg{width:66px}.album.tall svg{width:72px}.album.tall svg text{display:none}
+.album{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}.album button{background:none;color:var(--ink);padding:8px 4px;display:grid;justify-items:center;align-content:center;gap:6px;font-size:15px}.album button:hover{background:var(--panel)}.album [aria-pressed=true]{background:var(--ink);color:var(--on)}.album svg{width:66px}.album.tall{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}.album .tc{width:84px}
 .album .hex{width:50px}.album [aria-pressed=true] .hex path{stroke:var(--on)}.hex{margin:0}
-.glyph{font:900 40px/1.2 "Noto Serif TC","Segoe UI Symbol",serif;display:block;text-align:center}.dot{display:block;width:52px;height:52px;border-radius:50%;border:3px solid #1d0f08}.now1 .dot{width:110px;height:110px;margin:auto}
-.stone{font-family:"Noto Sans Runic","Segoe UI Historic",sans-serif;display:grid;place-items:center;background:#a9a297;color:#4b0b10;border-radius:46% 54% 48% 52%;font-size:36px;width:62px;height:70px}.now1 .stone{width:120px;height:140px;margin:auto}.yao{list-style:none;padding:0;margin:0}.yao li{padding:3px 0}
-.cards{display:flex;flex-wrap:wrap;gap:24px;margin-top:22px}.cards>div{flex:0 1 200px}.cards svg{width:100%;display:block;margin-bottom:10px}.cards .small{margin:0 0 6px}.cards .stone{width:110px;height:130px;font-size:64px;margin-bottom:10px}
+.glyph{font:900 40px/1.2 "Noto Serif TC","Segoe UI Symbol",serif;display:block;text-align:center}.dot{display:block;width:52px;height:52px;border-radius:50%;border:1.5px solid #2c160b;background:radial-gradient(circle at 34% 28%,#fffc,#fff0 42%),radial-gradient(circle at 62% 70%,#0000 45%,#0005),var(--c);box-shadow:0 3px 5px -1px #0007}.now1 .dot{width:110px;height:110px;margin:auto}
+.stone{font-family:"Noto Sans Runic","Segoe UI Historic",sans-serif;display:grid;place-items:center;background:radial-gradient(circle at 35% 26%,#ebe6db,#a9a297 58%,#6f685e);color:#5c0d12;text-shadow:1px 1.5px 0 #fff7;box-shadow:0 4px 6px -2px #0008,inset -3px -4px 7px #0003;border-radius:46% 54% 48% 52%;font-size:36px;width:62px;height:70px}.now1 .stone{width:120px;height:140px;margin:auto}.yao{list-style:none;padding:0;margin:0}.yao li{padding:3px 0}
+.cards{display:flex;flex-wrap:wrap;gap:24px;margin-top:22px}.cards>div{flex:0 1 200px}.cards>div{perspective:900px}.cards .tc{margin-bottom:14px}.cards .small{margin:0 0 6px}.cards .stone{width:110px;height:130px;font-size:64px;margin-bottom:10px}
 .ck{display:inline-flex;align-items:center;gap:10px;min-height:44px}.ck input{width:22px;min-height:22px;accent-color:var(--red)}
 .gua{display:flex;flex-wrap:wrap;gap:20px 56px;margin:24px 0}.gua>div{max-width:260px}.gua .hex{width:150px;margin-bottom:10px}.hex{display:block}.hex path{stroke:var(--ink);stroke-width:11}.hex circle{fill:var(--red);stroke:var(--panel);stroke-width:2}.cls{font:900 22px/1.6 "Noto Serif TC",serif}
 .pair{display:flex;gap:12px}.pair label{width:120px}#res{margin-top:20px}
 .sqr{display:grid;gap:4px;max-width:420px;margin:20px 0}.sqr button{aspect-ratio:1;min-height:0;padding:0;background:var(--panel);color:var(--ink);font:900 20px/1 "Noto Serif TC",serif}.sqr .on{background:var(--ink);color:var(--on)}
 @media(max-width:700px){.slide{grid-template-columns:minmax(0,1fr)}.now1{grid-template-columns:96px minmax(0,1fr);gap:16px;padding:14px;min-height:150px}.now1 .glyph,.now1 .stone{font-size:56px}.now1 .stone{width:88px;height:100px}.now1 .dot{width:80px;height:80px}.now1 p{font-size:17px}.rooms{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.rooms .pic{width:76px}.rooms b{font-size:15px}.rooms a{padding:10px 4px}}
 @media(max-width:480px){nav a{padding:9px 8px}.cards>div{flex-basis:130px}}
+/* 牌與材質：牌是真的掃描圖，白邊圓角；圖鑑小圖是銅牌、石頭、蠟 */
+.tc{display:block;position:relative;background:#f7f0dc;padding:4.2%;border-radius:6%/3.6%;box-shadow:0 0 0 1px #0002,0 1px 2px #0005,0 7px 16px -4px #0007}
+.tc img{display:block;width:100%;height:auto;border-radius:1.5px}.tc.rev img{transform:rotate(180deg)}
+.tb{position:absolute;inset:0;border-radius:inherit;overflow:hidden;transform:rotateY(180deg) translateZ(1px);backface-visibility:hidden}.tb svg{display:block;width:100%;height:100%}
+.deal{transform-style:preserve-3d;animation:deal .7s cubic-bezier(.3,.7,.3,1) both}.deal img{backface-visibility:hidden}
+@keyframes deal{from{transform:rotateY(180deg)}}
+@media(prefers-reduced-motion:reduce){.deal{animation:none}}
+.now1.big{grid-template-columns:minmax(0,230px) minmax(0,1fr)}.cards .tc{max-width:230px}
+.glyph{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:32px;line-height:1;color:#3a1d06;text-shadow:0 1px 0 #fff8;background:radial-gradient(circle at 35% 28%,#fff6c0,#f0bd2c 55%,#a86a14);box-shadow:inset 0 0 0 2px #8a5a12,inset 0 0 0 4px #fff4,0 3px 5px -1px #0008}
+.now1 .glyph{width:124px;height:124px;font-size:68px;margin:auto}
+@media(max-width:700px){.now1 .glyph{width:88px;height:88px;font-size:48px}.now1.big{grid-template-columns:minmax(0,132px) minmax(0,1fr)}.album.tall{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}.album .tc{width:76px}}
